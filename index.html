@@ -80,9 +80,10 @@ dialog .full{width:100%}
 <section id="pick"><h2>מי אני?</h2><p class="hint">לוחצים על השם שלכם כדי להתחיל</p><div id="names"></div><button id="othB" style="margin-top:10px">השם שלי לא כאן</button><form id="oth" hidden><input id="nameIn" maxlength="30" aria-label="השם שלי" placeholder="השם שלי"><button class="go">כניסה</button></form><p></p></section>
 <section id="me" hidden><div class="r"><h2 id="meN"></h2><button id="chg">זה לא אני</button></div><p id="steps"></p></section>
 <div id="sum"><b id="pct"></b><span id="left"></span></div><div id="bar"><i style="width:0"></i></div>
-<h2 class="big">מביאים מהבית</h2><p class="hint">רק מה שאין בחאן</p>
+<h2 class="big">מביאים מהבית</h2><p class="hint">ציוד לכולם. כל פריט צריך מישהו שייקח אותו.</p>
 <div id="list"><p class="empty">טוען את הרשימה…</p></div>
 <section id="shop" class="card"><h2>קניות לסופר<small id="sC"></small></h2><p class="hint">כותבים חופשי מה לקנות, כל דבר בשורה. הכול מצטבר לרשימה אחת, ומישהו ייקח אותה לסופר.</p><textarea id="sT" maxlength="1500" aria-label="מה לקנות בסופר" placeholder="חומוס&#10;פיתות&#10;קולה זירו"></textarea><button class="go" id="sB">להוסיף לרשימת הקניות</button><p id="sN" role="status" hidden></p><div id="sL"></div><a class="wa" id="sW" target="_blank" rel="noopener" hidden>לשלוח את רשימת הקניות לוואטסאפ</a></section>
+<section id="own" class="card" style="--c:#e5dafa;margin-top:30px;padding-bottom:18px"><h2>ציוד אישי<small id="oC"></small></h2><p class="hint">כל אחד מביא לעצמו. הסימון כאן הוא רק בשבילך, בטלפון הזה.</p><div id="oL"></div></section>
 <a class="wa" id="aW" target="_blank" rel="noopener" style="margin-top:16px">לשלוח תמונת מצב מלאה לוואטסאפ</a>
 </main>
 <section id="add" style="padding-bottom:120px"><div class="w"><h2>מביאים עוד משהו מהבית?</h2><form id="addF"><label>מה<input id="aN" maxlength="60" required placeholder="למשל גיטרה"></label><label>כמה<input id="aQ" type="number" inputmode="numeric" min="1" max="99" value="1" required></label><button class="go">להוסיף לבחירה שלי</button></form></div></section>
@@ -141,7 +142,7 @@ function draw(){
  if(!ch&&tx&&!err)$("dkT").textContent="יש טקסט לקניות שעוד לא נשלח";
  let h="";
  if(!ready)h='<p class="empty">טוען את הרשימה…</p>';
- else h=I.length?`<section class="card" style="--c:#fff0c2">${I.map(row).join("")}</section>`:'<p class="empty">הרשימה ריקה.</p>';
+ else h=I.length?[...new Set(I.map(i=>i.cat))].map((c,k)=>`<section class="card" style="--c:${["#fff0c2","#ffdcd2","#d3ebfa","#d5f0df","#ffd9e6"][k%5]}"><h2>${esc(c)}</h2>${I.filter(i=>i.cat==c).map(row).join("")}</section>`).join(""):'<p class="empty">הרשימה ריקה.</p>';
  const S=shop(),op=S.filter(x=>!x.bought);$("sC").textContent=S.length?(op.length?count(op.length):"הכול נקנה"):"";$("sB").disabled=!!busy;
  const s2=S.map(x=>`<div class="sh ${x.bought?"got":""}"><label><input type="checkbox" data-b="${esc(x.id)}" ${x.bought?"checked":""}><span>${esc(x.text)}<small>${esc(x.person)}</small></span></label>${x.person==me?`<button data-x="${esc(x.id)}" aria-label="עדכון או מחיקה של ${esc(x.text)}">עדכון</button>`:""}</div>`).join("")+(S.length?'<p class="hint" style="margin:10px 0 0">בסופר: מסמנים ✓ על מה שנכנס לעגלה.</p>':"");
  if(s2!=sg2)$("sL").innerHTML=sg2=s2;$("sW").hidden=!op.length;$("sW").href=wa(["*קניות לסופר, זבובים 🪰*",...op.map(x=>"☐ "+x.text),"",link()].join("\n"));$("aW").href=wa(sumText());
@@ -166,6 +167,9 @@ async function finish(){if(busy)return;if(!Object.keys(dr).length&&!typed().leng
 $("fin").onclick=finish;$("nX").onclick=()=>$("done").close();
 $("kD").onclick=()=>{$("clash").k.forEach(id=>mark(id,srv(id).q));$("clash").close();if(Object.keys(dr).length||typed().length)finish();else msg("הורדנו. אפשר לבחור משהו אחר שעוד חסר.")};
 $("kA").onclick=()=>{$("clash").k.forEach(id=>dr[id].any=1);keep();$("clash").close();finish()};
+const OWN=["שק שינה או שמיכה","כרית","פנס שטח","פנס אישי","סוללות","מטען נייד","מגבת","סבון, שמפו ומרכך","חומר נגד יתושים","קרם הגנה"],pk=new Set(J("zv_o",[])),cnt=()=>$("oC").textContent=`${pk.size} מתוך ${OWN.length} ארוזים`;
+$("oL").innerHTML=OWN.map(t=>`<div class="sh ${pk.has(t)?"got":""}"><label><input type="checkbox" value="${t}" ${pk.has(t)?"checked":""}>${t}</label></div>`).join("");cnt();
+$("oL").onchange=e=>{const b=e.target;b.checked?pk.add(b.value):pk.delete(b.value);b.closest(".sh").classList.toggle("got",b.checked);ls.set("zv_o",JSON.stringify([...pk]));cnt()};
 $("sT").value=ls.get("zv_t")||"";$("sT").oninput=()=>{ls.set("zv_t",$("sT").value);note("");err="";draw()};
 $("sB").onclick=()=>{if(!me)return mark();if(!typed().length)return $("sT").focus();now(sendShop)};
 $("sL").onchange=e=>{const x=shop().find(x=>x.id==e.target.dataset.b);if(!x)return;x.bought=e.target.checked;now(()=>rq("shopping?id=eq."+x.id,{method:"PATCH",body:JSON.stringify({bought:x.bought})}))};
@@ -188,7 +192,7 @@ $("dA").onclick=()=>{$("dlg").close();mark(cur.id,1,"",1)};
 $("dS").onclick=()=>{$("dlg").close();const x=eff(cur.id);if(x.q)mark(cur.id,x.q,$("dT").value.trim());const i=item(cur.id);if(!i||i.need==need)return;i.need=need;if(nw.includes(i)){keep();return draw()}now(()=>save("items",{id:i.id,cat:i.cat,name:i.name,pos:i.pos,need}))};
 $("dD").onclick=()=>{if($("dD").textContent!="בטוח? למחוק"){$("dD").textContent="בטוח? למחוק";return}$("dlg").close();now(()=>del("items","id=eq."+cur.id))};
 $("addF").onsubmit=e=>{e.preventDefault();if(!me)return mark();const name=$("aN").value.trim(),n=Math.max(1,Math.min(99,+$("aQ").value||1));if(!name)return;
- let i=items().find(i=>i.name==name);if(i)mark(i.id,eff(i.id).q+n);else{i={id:uid(),cat:"ציוד",name,need:n,pos:1000};nw.push(i);mark(i.id,n)}
+ let i=items().find(i=>i.name==name);if(i)mark(i.id,eff(i.id).q+n);else{i={id:uid(),cat:"עוד דברים",name,need:n,pos:1000};nw.push(i);mark(i.id,n)}
  $("aN").value="";$("aQ").value=1;tab="miss";draw();[...document.querySelectorAll("[data-e]")].find(b=>b.dataset.e==i.id)?.scrollIntoView({block:"center",behavior:"smooth"})};
 draw();load();setInterval(()=>document.hidden||load(),8000);addEventListener("visibilitychange",()=>document.hidden||load());
 }</script></body></html>
