@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>זבובים יורדים לדרום</title>
+<meta name="description" content="מי מביא מה? נכנסים, רושמים שם ולוקחים פריט.">
+<meta property="og:title" content="זבובים 🪰😎 יורדים לדרום">
+<meta property="og:description" content="מי מביא מה? נכנסים, רושמים שם ולוקחים פריט.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
+<style>
+:root{--sky:#ffd9e0;--night:#fffafc;--row:#fff;--line:#eadff0;--ink:#4b3554;--soft:#7a6482;--fire:#ffc2b0;--dark:#4b3554}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);color-scheme:light;font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:0 16px;cursor:pointer;background:var(--line);font-weight:700}
+.go{background:var(--fire);color:var(--dark)}
+input,select{height:48px;width:100%;border:1px solid #b9a3c4;border-radius:12px;background:#fff;padding:0 14px}
+:focus-visible{outline:3px solid #7d5a96;outline-offset:2px}
+.w{max-width:760px;margin:auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--sky);color:var(--dark);text-align:center;padding-top:26px;position:relative;overflow:hidden}
+header img{width:168px;height:168px;border-radius:50%;display:block;margin:0 auto 14px;border:6px solid #fff}
+header h1{font-size:44px}header p{margin:6px 0 0;font-weight:600;font-size:18px}
+header svg{display:block;width:100%;height:84px;margin-top:4px}
+#fly{position:absolute;top:60px;right:-30px;font-size:22px;animation:fly 14s linear infinite}
+@keyframes fly{25%{transform:translate(-22vw,60px) rotate(-30deg)}50%{transform:translate(-55vw,-20px) rotate(20deg)}75%{transform:translate(-80vw,70px) rotate(-20deg)}100%{transform:translate(calc(-100vw - 60px),0)}}
+#msg{background:#fff1c9;color:var(--dark);padding:10px 16px;text-align:center;font-weight:600}
+#who{padding:4px 0 24px}#who h2{margin-bottom:12px}#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}#names button{height:52px;padding:0 6px}#oth{display:flex;gap:8px;margin-top:10px}
+#me{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 16px;font-size:19px}
+#sum{display:flex;align-items:baseline;gap:10px}#sum b{font:400 34px "Secular One",Arial}
+#bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 18px}#bar i{display:block;height:100%;background:var(--fire);transition:width .4s}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#tabs button{padding:0 4px}#tabs [aria-pressed=true]{background:#cdb9ec}
+h2{font-size:25px;margin:0 0 4px;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline}h2 small{font:600 15px Assistant,Arial;color:var(--soft)}
+.card{background:var(--c,#fff);border-radius:22px;padding:18px 16px 6px;margin-top:16px}.card>.ch{padding-bottom:12px}.it:last-child{border:0}
+.it{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #4b35541c}
+.nm{background:none;padding:0;text-align:start;min-height:44px;font-size:19px;border-radius:4px}
+.nm span{font-weight:600;font-size:15px;color:var(--soft);margin-inline-start:8px;white-space:nowrap}
+.full .nm span{color:#256b4c;background:#ffffffb0;border-radius:8px;padding:1px 8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.ch span{background:#ffffffc4;border-radius:8px;padding:2px 10px;font-size:15px;overflow-wrap:anywhere}.ch .my{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.st{display:flex;align-items:center;gap:4px;flex:none}.st button{width:44px;background:#fff;padding:0;font-size:22px}.st b{min-width:26px;text-align:center}
+.take{flex:none;background:#ffffffa0}.take.go{background:#fff}.mn::before{content:"";display:inline-block;width:13px;height:3px;background:currentColor;vertical-align:middle}
+.empty{padding:26px 0;color:var(--soft)}
+#add{background:var(--sky);color:var(--dark);margin-top:42px;padding:28px 0}#add h2{color:inherit;margin:0 0 14px}
+#add form{display:grid;grid-template-columns:2fr 1fr 90px;gap:10px;align-items:end}#add label{font-weight:700}
+#add .go{background:#fff;grid-column:1/-1;height:50px}
+#self{padding:30px 0 120px}#self h2{margin-top:0}
+#dock{position:fixed;inset:auto 0 0;background:#fffafcf2;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#dock button{width:100%;height:50px}
+dialog{border:0;border-radius:18px;background:var(--row);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#4b355480}
+dialog h3{font-size:25px;margin-bottom:14px}dialog label,dialog .r{display:block;font-weight:700;margin-bottom:16px}dialog .r{display:flex;justify-content:space-between;align-items:center}dialog .b{display:flex;gap:8px}dialog .b .go{flex:1}
+textarea{width:100%;height:200px;background:#fffafc;color:inherit;border-radius:12px;font:inherit;padding:10px}
+@media(max-width:560px){#names{grid-template-columns:repeat(4,1fr)}#add form{grid-template-columns:1fr 90px}#add form label:first-child{grid-column:1/-1}}
+</style></head><body>
+<header><span id="fly" aria-hidden="true">🪰</span><img src="data:image/webp;base64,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" alt="תמונת הקבוצה"><h1>זבובים 🪰😎</h1><p>יורדים לדרום. מי מביא מה?</p>
+<svg viewBox="0 0 800 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q160 0 330 42T800 20V84H0Z" fill="#ffe3c7"/><path d="M0 66Q220 24 440 60T800 48V84H0Z" fill="#e3d6f7"/><path d="M0 80Q260 50 520 74T800 70V85H0Z" fill="#fffafc"/></svg></header>
+<div id="msg" role="status" hidden></div>
+<main class="w">
+<form id="who"><h2>מי אני?</h2><div id="names"></div><button type="button" id="othB" style="margin-top:10px">השם שלי לא כאן</button><div id="oth" hidden><input id="nameIn" maxlength="30" aria-label="השם שלי" placeholder="השם שלי"><button class="go">כניסה</button></div></form>
+<div id="me" hidden><span>היי <b id="meN"></b></span><button id="chg">החלפת שם</button></div>
+<div id="sum"><b id="pct"></b><span id="left"></span></div><div id="bar"><i style="width:0"></i></div>
+<div id="tabs"><button data-t="all">הכול</button><button data-t="miss">מה חסר</button><button data-t="mine">שלי</button><button data-t="ppl">לפי שם</button></div>
+<div id="list"><p class="empty">טוען את הרשימה…</p></div>
+</main>
+<section id="add"><div class="w"><h2>מביאים משהו שלא ברשימה?</h2><form id="addF"><label>מה<input id="aN" maxlength="60" required placeholder="למשל גיטרה"></label><label>קטגוריה<select id="aC"></select></label><label>כמה<input id="aQ" type="number" inputmode="numeric" min="1" max="99" value="1" required></label><button class="go">להוסיף ולרשום עליי</button></form></div></section>
+<section id="self" class="w"><h2>כל אחד מביא לעצמו</h2><p>שק שינה ומזרן, שכבות חמות (הלילות במדבר קרים), פנס ראש, בקבוק מים אישי, קרם הגנה וכובע, מגבת, תרופות אישיות, מטען נייד.</p></section>
+<div id="dock"><div class="w"><button class="go" id="copy">העתקת סיכום לוואטסאפ</button></div></div>
+<dialog id="dlg"><h3 id="dN"></h3><div class="r"><span>כמה צריך בסך הכול</span><span class="st"><button id="dM" aria-label="פחות"><i class="mn"></i></button><b id="dQ"></b><button id="dP" aria-label="עוד">+</button></span></div><label id="dL">הערה שלי<input id="dT" maxlength="80" placeholder="למשל 5 ליטר, או רק עד שישי"></label><div class="b"><button class="go" id="dS">שמירה</button><button id="dD">מחיקת הפריט</button><button id="dX">ביטול</button></div></dialog>
+<dialog id="cp"><h3>הסיכום לקבוצה</h3><textarea id="cT" readonly></textarea><button id="cX">סגירה</button></dialog>
+<script>{
+const CFG={url:"https://rxdchehtgcnjteynqscq.supabase.co",key:"sb_publishable_E8zL9YoEKVpyYyKJEBnsTg_ROsP6z2c"};
+const SEED=[["אוכל", "בשר לפויקה", 1], ["אוכל", "ירקות לפויקה", 1], ["אוכל", "אורז או קוסקוס", 1], ["אוכל", "תבלינים, שמן ומלח", 1], ["אוכל", "פיתות ולחם", 2], ["אוכל", "סלטים וחומוס", 2], ["אוכל", "ארוחת בוקר", 1], ["אוכל", "חטיפים ומרשמלו", 2], ["שתייה", "ג׳ריקן מים 20 ליטר", 3], ["שתייה", "שתייה קלה", 2], ["שתייה", "אלכוהול", 3], ["שתייה", "קפה, תה וסוכר", 1], ["שתייה", "שק קרח", 2], ["מדורה ובישול", "סיר פויקה", 1], ["מדורה ובישול", "עצים למדורה", 4], ["מדורה ובישול", "מצתים וחומר הצתה", 1], ["מדורה ובישול", "גזייה ופינג׳ן", 1], ["מדורה ובישול", "סכין, קרש חיתוך ומצקת", 1], ["ציוד", "רמקול", 1], ["ציוד", "אוהל", 4], ["ציוד", "צילייה", 1], ["ציוד", "מחצלת", 2], ["ציוד", "כיסאות מתקפלים", 12], ["ציוד", "שולחן מתקפל", 1], ["ציוד", "צידנית", 2], ["ציוד", "תאורה למחנה", 2], ["ציוד", "צלחות, כוסות וסכו״ם", 1], ["ציוד", "שקיות זבל", 1], ["ציוד", "נייר טואלט ומגבונים", 2], ["ציוד", "ערכת עזרה ראשונה", 1], ["נסיעה", "רכב", 3]];
+const demo=!CFG.url,$=i=>document.getElementById(i);
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const CREW=["ליהוא","נועם","יעל","יואב","בוכניק","רוני","רון","רעות","מיה","אלט","תמיר","רומי"];
+const PAL=["#ffdcd2","#d3ebfa","#fff0c2","#d5f0df","#e5dafa","#ffd9e6"],col=n=>PAL[n%PAL.length];
+const CATS=["אוכל","שתייה","מדורה ובישול","ציוד","נסיעה","אחר"];
+let me=ls.get("zv_me")||"",tab="all",D={items:[],claims:[]},busy=0,sig="",cur=null,need=1;
+const uid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+async function rq(path,o={}){const r=await fetch(CFG.url+"/rest/v1/"+path,{...o,headers:{apikey:CFG.key,"Content-Type":"application/json",...o.headers},signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw Error(r.status+" "+await r.text());return r.status==200&&!o.method?r.json():null}
+const api=demo?{async load(){return D},async save(){},async del(){}}:{
+ async load(){const[items,claims]=await Promise.all([rq("items?select=*&order=pos,created_at"),rq("claims?select=*&order=created_at")]);return{items,claims}},
+ save:(t,row)=>rq(t+(t=="claims"?"?on_conflict=item_id,person":"?on_conflict=id"),{method:"POST",body:JSON.stringify(row),headers:{Prefer:"resolution=merge-duplicates,return=minimal"}}),
+ del:(t,q)=>rq(t+"?"+q,{method:"DELETE"})};
+if(demo)D.items=SEED.map(([cat,name,need],i)=>({id:"d"+i,cat,name,need,pos:i}));
+const of=id=>D.claims.filter(c=>c.item_id==id),sum=id=>of(id).reduce((a,c)=>a+c.qty,0),mine=id=>of(id).find(c=>c.person==me);
+function msg(t){$("msg").hidden=!t;$("msg").textContent=t||""}
+const base=demo?"תצוגה להדגמה: מה שנרשם כאן עוד לא נשמר ולא משותף.":"";
+async function load(){if(busy)return;try{const n=await api.load();if(busy)return;D=n;ls.set("zv_c",JSON.stringify(D));msg(base);draw()}catch(e){console.error(e);msg("אין חיבור כרגע. מוצגת הרשימה האחרונה שנשמרה במכשיר.");draw()}}
+async function act(fn){busy++;draw();try{await fn();msg(base)}catch(e){console.error(e);busy--;await load();msg("השינוי לא נשמר. כדאי לנסות שוב.");return false}busy--;if(!busy&&!demo)load();return true}
+let chain=Promise.resolve();const q=f=>act(()=>chain=chain.catch(()=>{}).then(f));
+function setQ(id,n,note){if(!me){$("who").scrollIntoView({block:"center",behavior:"smooth"});msg("קודם בוחרים שם, ואז לוקחים פריטים.");return}
+ const c=mine(id);n=Math.max(0,Math.min(99,n));
+ if(!n){D.claims=D.claims.filter(x=>x!==c);return q(()=>api.del("claims","item_id=eq."+id+"&person=eq."+encodeURIComponent(me)))}
+ const row={item_id:id,person:me,qty:n,note:note??c?.note??""};c?Object.assign(c,row):D.claims.push(row);return q(()=>api.save("claims",row))}
+const chip=c=>`<span class="${c.person==me?"my":""}">${esc(c.person)}${c.qty>1?" ×"+c.qty:""}${c.note?" · "+esc(c.note):""}</span>`;
+function row(i){const m=mine(i.id),s=sum(i.id),f=s>=i.need;
+ return `<div class="it ${f?"full":""}"><div><button class="nm" data-e="${esc(i.id)}">${esc(i.name)}<span>${f?"סגור":i.need>1?`${s} מתוך ${i.need}`:"חסר"}</span></button><div class="ch">${of(i.id).map(chip).join("")}</div></div>${m?`<div class="st"><button data-q="${esc(i.id)}" data-d="-1" aria-label="פחות ${esc(i.name)}"><i class="mn"></i></button><b>${m.qty}</b><button data-q="${esc(i.id)}" data-d="1" aria-label="עוד ${esc(i.name)}">+</button></div>`:`<button class="take ${f?"":"go"}" data-q="${esc(i.id)}" data-d="1" aria-label="${esc(i.name)} עליי">${f?"גם עליי":"עליי"}</button>`}</div>`}
+function draw(){
+ $("who").hidden=!!me;$("me").hidden=!me;$("meN").textContent=me;
+ const n=D.items.length,ok=D.items.filter(i=>sum(i.id)>=i.need).length;
+ $("pct").textContent=`${ok} מתוך ${n}`;$("left").textContent=n&&ok==n?"הכול סגור, אפשר לנסוע":"פריטים סגורים";$("bar").firstChild.style.width=(n?ok/n*100:0)+"%";
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==tab));
+ let h="";
+ if(tab=="ppl"){const by={};D.claims.forEach(c=>{const i=D.items.find(i=>i.id==c.item_id);if(i)(by["_"+c.person]??=[]).push([c,i])});
+  const P=[...CREW,...Object.keys(by).map(k=>k.slice(1)).filter(n=>!CREW.includes(n))],no=P.filter(p=>!by["_"+p]);
+  h=(no.length?`<section class="card" style="--c:#f1ebf6"><h2>עוד לא לקחו כלום<small>${no.length}</small></h2><div class="ch">${no.map(p=>`<span>${esc(p)}</span>`).join("")}</div></section>`:"")+P.map((p,k)=>by["_"+p]?`<section class="card" style="--c:${col(k)}"><h2>${esc(p)}<small>${by["_"+p].length==1?"פריט אחד":by["_"+p].length+" פריטים"}</small></h2><div class="ch">${by["_"+p].map(([c,i])=>`<span>${esc(i.name)}${c.qty>1?" ×"+c.qty:""}${c.note?" · "+esc(c.note):""}</span>`).join("")}</div></section>`:"").join("")}
+ else{const L=D.items.filter(i=>tab=="all"||(tab=="miss"?sum(i.id)<i.need:me&&mine(i.id)));
+  const cs=[...new Set([...CATS,...D.items.map(i=>i.cat)])];
+  h=cs.map(c=>{const a=L.filter(i=>i.cat==c);const all=D.items.filter(i=>i.cat==c);return a.length?`<section class="card" style="--c:${col(CATS.indexOf(c)<0?5:CATS.indexOf(c))}"><h2>${esc(c)}<small>${all.filter(i=>sum(i.id)>=i.need).length} מתוך ${all.length}</small></h2>`+a.map(row).join("")+"</section>":""}).join("")||`<p class="empty">${tab=="mine"?"עוד לא לקחת כלום. ב״מה חסר״ מחכים לך פריטים.":tab=="miss"&&n?"לא חסר כלום.":"הרשימה ריקה. אפשר להוסיף פריט למטה."}</p>`}
+ if(h!=sig){const a=document.activeElement?.dataset||{},k=a.q?`[data-q="${CSS.escape(a.q)}"][data-d="${a.d}"]`:a.e?`[data-e="${CSS.escape(a.e)}"]`:"";$("list").innerHTML=sig=h;if(k)$("list").querySelector(k)?.focus({preventScroll:true})}}
+$("aC").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");$("aC").value="ציוד";
+$("who").onsubmit=e=>{e.preventDefault();const v=$("nameIn").value.trim().replace(/\s+/g," ");if(v)enter(v)};
+const enter=v=>{me=v;ls.set("zv_me",me);msg(base);draw()};$("names").innerHTML=CREW.map((n,i)=>`<button type="button" style="background:${col(i)}">${n}</button>`).join("");$("names").onclick=e=>{const b=e.target.closest("button");if(b)enter(b.textContent)};$("othB").onclick=()=>{$("othB").hidden=true;$("oth").hidden=false;$("nameIn").focus()};
+$("chg").onclick=()=>{me="";ls.set("zv_me","");draw();$("names").firstChild.focus()};
+$("tabs").onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw()}};
+$("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;const{q:id,d,e:ed}=b.dataset;if(id)setQ(id,(mine(id)?.qty||0)+ +d);
+ if(ed){cur=D.items.find(i=>i.id==ed);if(!cur)return;need=cur.need;$("dN").textContent=cur.name;$("dQ").textContent=need;const m=mine(ed);$("dL").hidden=!m;$("dT").value=m?.note||"";$("dD").hidden=of(ed).some(c=>c.person!=me);$("dD").textContent="מחיקת הפריט";$("dlg").showModal()}};
+const nd=x=>{need=Math.max(1,Math.min(99,need+x));$("dQ").textContent=need};$("dM").onclick=()=>nd(-1);$("dP").onclick=()=>nd(1);$("dX").onclick=()=>$("dlg").close();
+$("dS").onclick=()=>{const id=cur.id,m=mine(id),t=$("dT").value.trim();$("dlg").close();const i=D.items.find(i=>i.id==id);if(i&&i.need!=need){i.need=need;const{id:a,cat,name,pos}=i;q(()=>api.save("items",{id:a,cat,name,pos,need:i.need}))}if(m&&(m.note||"")!=t)setQ(id,m.qty,t)};
+$("dD").onclick=()=>{if($("dD").textContent!="בטוח? למחוק"){$("dD").textContent="בטוח? למחוק";return}const id=cur.id;$("dlg").close();D.items=D.items.filter(i=>i.id!=id);D.claims=D.claims.filter(c=>c.item_id!=id);q(async()=>{if(me)await api.del("claims","item_id=eq."+id+"&person=eq."+encodeURIComponent(me));await api.del("items","id=eq."+id)})};
+$("addF").onsubmit=async e=>{e.preventDefault();if(!me)return setQ();const name=$("aN").value.trim(),n=Math.max(1,Math.min(99,+$("aQ").value||1));if(!name)return;
+ const same=D.items.find(i=>i.name==name);if(same){setQ(same.id,(mine(same.id)?.qty||0)+n)}else{const it={id:uid(),cat:$("aC").value,name,need:n,pos:1000};D.items.push(it);const c={item_id:it.id,person:me,qty:n,note:""};D.claims.push(c);q(async()=>{await api.save("items",it);await api.save("claims",c)})}
+ $("aN").value="";$("aQ").value=1;tab="mine";draw();$("tabs").scrollIntoView({behavior:"smooth"})};
+$("copy").onclick=async()=>{const l=["*זבובים 🪰😎 יורדים לדרום*",""];const by={};D.claims.forEach(c=>{const i=D.items.find(i=>i.id==c.item_id);if(i)(by["_"+c.person]??=[]).push(i.name+(c.qty>1?" ×"+c.qty:""))});for(const p in by)l.push(`*${p.slice(1)}:* ${by[p].join(" · ")}`);
+ const m=D.items.filter(i=>sum(i.id)<i.need);l.push("",m.length?"*עוד חסר:*\n"+m.map(i=>"• "+i.name+(i.need-sum(i.id)>1?" ×"+(i.need-sum(i.id)):"")).join("\n"):"*לא חסר כלום*");if(!demo)l.push("",location.href.split("#")[0]);
+ const t=l.join("\n");try{await navigator.clipboard.writeText(t);$("copy").textContent="הועתק. נשאר להדביק בקבוצה";setTimeout(()=>$("copy").textContent="העתקת סיכום לוואטסאפ",2500)}catch{$("cT").value=t;$("cp").showModal();$("cT").select()}};
+$("cX").onclick=()=>$("cp").close();
+if(!demo)try{const c=JSON.parse(ls.get("zv_c"));if(c?.items){D=c;draw()}}catch{}
+load();if(!demo){setInterval(()=>document.hidden||load(),8000);addEventListener("visibilitychange",()=>document.hidden||load())}
+}</script></body></html>
